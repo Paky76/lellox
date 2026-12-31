@@ -24,20 +24,22 @@ site/
 
 Non inserire mai nel sito chiavi segrete o token GitHub/PayPal.
 
-## 2. Configura GitHub Pages
+## 2. Pubblicazione su GitHub Pages
 
-Il workflow `.github/workflows/pages.yml` pubblica automaticamente la cartella `site/` a ogni push sul ramo `main`.
+Il sito è mantenuto nella cartella `site/` del ramo `main`. Il ramo `gh-pages` contiene una copia pubblicabile della cartella.
 
-1. Crea il repository su GitHub e carica il progetto (ramo `main`).
-2. Nel repository apri **Settings → Pages → Build and deployment** e scegli **Source: GitHub Actions**.
-3. Fai un push (o avvia il workflow "Deploy sito su GitHub Pages" da **Actions**).
-4. Dopo qualche decina di secondi il sito è online su `https://<utente>.github.io/<repository>/`.
+In **Settings → Pages**, seleziona **Deploy from a branch**, ramo `gh-pages`, cartella `/ (root)`.
 
-Se il tuo ramo si chiama `master`, cambia `branches: [main]` in `.github/workflows/pages.yml`.
+Per aggiornare il sito dopo aver fatto commit delle modifiche a `site/`, da Git Bash o da una shell compatibile:
 
-**Alternativa senza GitHub Actions:** copia il contenuto di `site/` nella cartella `docs/` del repository e in **Settings → Pages** scegli `main` / `/docs`.
+```sh
+git fetch origin gh-pages
+git push origin "$(git commit-tree HEAD:site -p origin/gh-pages -m 'Aggiorna sito')":refs/heads/gh-pages
+```
 
-**Dominio personalizzato (facoltativo):** aggiungi un file `site/CNAME` contenente il dominio (es. `lellox.example.org`) e configura il DNS secondo le istruzioni di GitHub Pages.
+Per automatizzare in futuro il deploy, copia il modello `deployment/pages.yml` in `.github/workflows/pages.yml`, usando credenziali autorizzate a modificare i workflow, e seleziona **GitHub Actions** in Settings → Pages.
+
+**Dominio personalizzato (facoltativo):** configura il dominio nelle impostazioni Pages e nel DNS.
 
 ## 3. Anteprima in locale
 

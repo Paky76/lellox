@@ -141,7 +141,7 @@ lellox\
 ├─ PagesDocs.cs           pagina Documentazione
 ├─ Cli.cs                 interfaccia a riga di comando
 ├─ site\                  sito web statico (GitHub Pages) con pulsante Donate PayPal
-├─ .github\workflows\     pubblicazione automatica del sito su GitHub Pages
+├─ deployment\            modello per futura pubblicazione automatica su GitHub Pages
 ├─ LICENSE                licenza MIT
 ├─ CHANGELOG.md           cronologia delle versioni
 ├─ CONTRIBUTING.md        come contribuire
